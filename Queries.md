@@ -27,3 +27,19 @@ CURL query to obtain all rdfs:label from ChEBI
 ```
 curl -i -X POST -d 'PREFIX owl: <http://www.w3.org/2002/07/owl#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> CONSTRUCT {?subject rdfs:label ?value.} WHERE { SELECT ?subject (STRLANG(?object,"en") as ?value) WHERE { ?subject a owl:Class . ?subject rdfs:label ?object. }}'  localhost:3030/chebi/query --header "Content-Type: application/sparql-query"
 ```
+
+Sparql query to obtain the most frequently used mrlo:activePrinciples
+```
+PREFIX mrlo: <http://sw.cientopolis.org/mrlo/mrlo.rdf#>
+PREFIX mr: <http://marineregions.org/mrgid/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?principle (COUNT(?record) as ?count)
+WHERE {
+    ?record mrlo:activePrinciple ?principle .
+    ?publication dcterms:hasPart ?record .
+    FILTER (regex(str(?publication),"BR20", "i")) .
+} 
+GROUP BY ?principle
+ORDER BY DESC(?count)
+```
