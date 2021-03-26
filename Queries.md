@@ -34,12 +34,17 @@ PREFIX mrlo: <http://sw.cientopolis.org/mrlo/mrlo.rdf#>
 PREFIX mr: <http://marineregions.org/mrgid/>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 
-SELECT DISTINCT ?principle (COUNT(?record) as ?count)
+SELECT ?principle (COUNT(?principle) as ?count)
 WHERE {
-    ?record mrlo:activePrinciple ?principle .
-    ?publication dcterms:hasPart ?record .
-    FILTER (regex(str(?publication),"BR20", "i")) .
-} 
+   SELECT DISTINCT ?principle ?product
+   WHERE {
+      ?record mrlo:activePrinciple ?principle .
+      ?record mrlo:appliesTo ?product .
+      ?publication dcterms:hasPart ?record .
+      FILTER (regex(str(?publication),"BR20", "i")) .
+   }
+}  
 GROUP BY ?principle
 ORDER BY DESC(?count)
+
 ```
