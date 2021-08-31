@@ -19,7 +19,7 @@
 * Publication frequency: 
 * Responsible organization: 
 
-=Argentina=
+# Argentina
 
 * URL: (http://www.senasa.gob.ar/normativas/resolucion-934-2010-senasa-servicio-nacional-de-sanidad-y-calidad-agroalimentaria)
 * Publication format:
